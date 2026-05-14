@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Radisson-ACCA Toastmasters — Session Agenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50:  '#fbeef1',
+            100: '#f5d6dc',
+            200: '#e6a4b0',
+            300: '#d27384',
+            400: '#b94d63',
+            500: '#9c2f47',
+            600: '#772432',
+            700: '#5e1c28',
+            800: '#451621',
+            900: '#2f0f17',
+          },
+          gold: {
+            400: '#f0c050',
+            500: '#d9a637',
+            600: '#b78626',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Playfair Display"', 'Georgia', 'serif'],
+        },
+        boxShadow: {
+          card: '0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06)',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html, body { font-family: 'Inter', system-ui, sans-serif; }
+  .font-display { font-family: 'Playfair Display', Georgia, serif; }
+  /* subtle gradient header */
+  .hero {
+    background:
+      radial-gradient(circle at 0% 0%, rgba(217,166,55,.18), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(255,255,255,.08), transparent 50%),
+      linear-gradient(135deg, #5e1c28 0%, #772432 45%, #9c2f47 100%);
+  }
+  .badge { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .55rem; border-radius:9999px; font-size:.72rem; font-weight:600; letter-spacing:.01em; }
+  .dot { width:.5rem; height:.5rem; border-radius:9999px; display:inline-block; }
+  .skeleton { background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .tab-active { color: #5e1c28; border-color: #5e1c28; }
+  /* toast */
+  .toast { transition: all .25s ease; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+  .chev { transition: transform .2s ease; }
+  details[open] .chev { transform: rotate(90deg); }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="hero text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gold-500/95 text-brand-700 grid place-items-center font-bold shadow">TM</div>
+      <div>
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/70">Toastmasters International</div>
+        <div class="font-display text-xl sm:text-2xl leading-tight">Radisson-ACCA <span class="text-gold-400">·</span> Club #07555308</div>
+      </div>
+    </div>
+    <div class="text-right hidden sm:block">
+      <div class="text-[11px] uppercase tracking-[.18em] text-white/70">Meeting cadence</div>
+      <div class="text-sm">Every other Monday · 6:30–8:10 PM</div>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-6">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">Session Agenda & Role Board</h1>
+    <p class="text-white/80 mt-1 max-w-2xl">View upcoming sessions, request a role for any meeting in the next few months, and let the VP Education approve your assignment.</p>
+  </div>
+</header>
+
+<!-- ============ NAV TABS ============ -->
+<div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+    <nav class="flex gap-1 -mb-px">
+      <button data-tab="schedule" class="tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-600 tab-active">Schedule</button>
+      <button data-tab="mine" class="tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-600">My Roles</button>
+      <button data-tab="vp" class="tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-600">VP Dashboard</button>
+    </nav>
+    <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+      <span id="connStatus" class="inline-flex items-center gap-1.5"><span class="dot bg-slate-300"></span> Connecting…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- ===== SCHEDULE TAB ===== -->
+  <section id="tab-schedule" class="tab-panel">
+    <!-- Identity bar -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-card mb-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+      <div class="flex-1">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Your name (used when you request a role)</label>
+        <input id="memberName" type="text" placeholder="e.g. Samuel Dereje"
+               class="mt-1 w-full sm:max-w-md rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 px-3 py-2 outline-none text-sm" />
+      </div>
+      <div class="text-xs text-slate-500 sm:max-w-xs">
+        We only use your name to label your request. The VP Education must approve it before it counts.
+      </div>
+    </div>
+
+    <!-- Sessions list -->
+    <div id="sessionsList" class="space-y-5">
+      <!-- skeleton -->
+      <div class="rounded-xl bg-white border border-slate-200 p-5 shadow-card">
+        <div class="h-5 w-40 skeleton rounded mb-3"></div>
+        <div class="h-4 w-72 skeleton rounded mb-6"></div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="h-12 skeleton rounded"></div>
+          <div class="h-12 skeleton rounded"></div>
+          <div class="h-12 skeleton rounded"></div>
+          <div class="h-12 skeleton rounded"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY ROLES TAB ===== -->
+  <section id="tab-mine" class="tab-panel hidden">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-xl font-bold">My upcoming roles</h2>
+        <input id="mineName" type="text" placeholder="Type your name to filter"
+               class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm w-56 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+      </div>
+      <div id="mineList" class="divide-y divide-slate-100">
+        <p class="text-slate-500 text-sm py-6 text-center">Type your name above to see the sessions where you've requested or been assigned a role.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VP DASHBOARD TAB ===== -->
+  <section id="tab-vp" class="tab-panel hidden">
+    <div id="vpLogin" class="bg-white border border-slate-200 rounded-xl p-6 shadow-card max-w-md mx-auto">
+      <h2 class="font-display text-xl font-bold mb-1">VP Education sign-in</h2>
+      <p class="text-sm text-slate-500 mb-4">Enter your password to approve or reject role requests.</p>
+      <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Password</label>
+      <input id="vpPwd" type="password" class="mt-1 w-full rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 px-3 py-2 outline-none text-sm" />
+      <button id="vpLoginBtn" class="mt-4 w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg py-2.5 text-sm">Sign in</button>
+      <p id="vpErr" class="text-rose-600 text-xs mt-2 hidden">Incorrect password.</p>
+    </div>
+
+    <div id="vpPanel" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="font-display text-xl font-bold">Pending requests</h2>
+          <button id="vpSignOut" class="text-xs text-slate-500 hover:text-brand-600 underline">Sign out</button>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">Approve to lock the role in, or reject to free it up.</p>
+        <div id="vpPending" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+        <h2 class="font-display text-xl font-bold mb-1">All upcoming sessions</h2>
+        <p class="text-sm text-slate-500 mb-4">Edit the theme, word of the day, or directly assign a member to a role.</p>
+        <div id="vpSessions" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+  <div>© Radisson-ACCA Toastmasters · <a class="underline hover:text-brand-600" href="https://www.toastmasters.org" target="_blank" rel="noopener">toastmasters.org</a></div>
+  <div>Built with ♥ for the club</div>
+</footer>
+
+<!-- toasts -->
+<div id="toasts" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+
+<script>
+/* ============================================================
+   CONFIG — paste your Apps Script Web App URL here after deploy
+   ============================================================ */
+const CONFIG = {
+  // Replace with the /exec URL from your Google Apps Script deployment.
+  // Leave empty to run in DEMO MODE (in-memory data, no persistence).
+  API_URL: "https://script.google.com/macros/s/AKfycbzvHCVjMLhJMBZ88LVQ7ziiLuSI4p2YyesHIjre3LBhL9Fe_WT6C__BLtqEcVRUd5s/exec",
+  CLUB_NAME: "Radisson-ACCA",
+  // Roles for each session — taken from your April 6 agenda.
+  ROLE_TEMPLATE: [
+    "Toastmaster of the Day (TMOD)",
+    "Grammarian & Word of the Day",
+    "Theme Topic & Self Introduction",
+    "Toast (3–4 min)",
+    "Prepared Speaker 1 (4–6 min)",
+    "Prepared Speaker 2 (5–7 min)",
+    "Prepared Speaker 3 (5–7 min)",
+    "Table Topics Master",
+    "1st Speaker Evaluator",
+    "2nd Speaker Evaluator",
+    "3rd Speaker Evaluator",
+    "Ah-Counter",
+    "Timer",
+    "General Evaluator",
+  ],
+  // First future session date (Monday). Used only to seed demo mode / Apps Script's first run.
+  FIRST_SESSION_ISO: "2026-05-18",
+  // How many sessions to show ahead.
+  SESSIONS_AHEAD: 12,
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  sessions: [],     // [{id,date,theme,word,word_def,word_ex,notes,assignments:[{role,status,member,id}]}]
+  isVP: false,
+  vpPwd: "",
+  loading: false,
+  demo: !CONFIG.API_URL,
+};
+
+/* ============================================================
+   API LAYER
+   - Real backend: POST text/plain JSON to Apps Script web app
+   - Demo mode: in-memory store seeded with upcoming Mondays
+   ============================================================ */
+async function api(action, payload = {}) {
+  if (state.demo) return demoApi(action, payload);
+  const res = await fetch(CONFIG.API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoid CORS preflight
+    body: JSON.stringify({ action, ...payload }),
+  });
+  if (!res.ok) throw new Error("Network error " + res.status);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Unknown error");
+  return data.result;
+}
+
+/* ---- DEMO MODE (when API_URL is empty) ---- */
+const DEMO = {
+  sessions: null,
+  pwd: "vpdemo",
+};
+function nextOtherMondays(startISO, count) {
+  const out = [];
+  const d = new Date(startISO + "T12:00:00");
+  for (let i = 0; i < count; i++) {
+    const dd = new Date(d);
+    dd.setDate(d.getDate() + i * 14);
+    out.push(dd.toISOString().slice(0, 10));
+  }
+  return out;
+}
+function seedDemo() {
+  if (DEMO.sessions) return;
+  DEMO.sessions = nextOtherMondays(CONFIG.FIRST_SESSION_ISO, CONFIG.SESSIONS_AHEAD).map((iso, i) => ({
+    id: "S" + iso.replace(/-/g, ""),
+    date: iso,
+    theme: i === 0 ? "Voices that Build" : "",
+    word: i === 0 ? "Eloquent" : "",
+    word_def: i === 0 ? "Fluent and persuasive in speaking or writing." : "",
+    word_ex: "",
+    notes: "",
+    assignments: CONFIG.ROLE_TEMPLATE.map((r, idx) => ({
+      id: "A" + iso + "-" + idx,
+      role: r,
+      status: "open",
+      member: "",
+    })),
+  }));
+  // Pre-seed an example pending request to make VP dashboard non-empty in demo.
+  DEMO.sessions[0].assignments[0].status = "requested";
+  DEMO.sessions[0].assignments[0].member = "Samuel Dereje";
+}
+async function demoApi(action, p) {
+  seedDemo();
+  await new Promise(r => setTimeout(r, 120));
+  if (action === "list") return { sessions: DEMO.sessions, demo: true };
+  if (action === "request") {
+    const a = findA(p.assignmentId);
+    if (!a) throw new Error("Role not found");
+    if (a.status === "approved") throw new Error("Already approved");
+    a.status = "requested"; a.member = p.member;
+    return { ok: true };
+  }
+  if (action === "cancel") {
+    const a = findA(p.assignmentId);
+    if (!a) throw new Error("Not found");
+    if (a.status === "approved") throw new Error("Already approved — ask VP to unassign");
+    a.status = "open"; a.member = "";
+    return { ok: true };
+  }
+  if (action === "approve") {
+    requireVP(p.pwd);
+    const a = findA(p.assignmentId);
+    a.status = "approved";
+    return { ok: true };
+  }
+  if (action === "reject") {
+    requireVP(p.pwd);
+    const a = findA(p.assignmentId);
+    a.status = "open"; a.member = "";
+    return { ok: true };
+  }
+  if (action === "vp_assign") {
+    requireVP(p.pwd);
+    const a = findA(p.assignmentId);
+    a.status = "approved"; a.member = p.member;
+    return { ok: true };
+  }
+  if (action === "vp_unassign") {
+    requireVP(p.pwd);
+    const a = findA(p.assignmentId);
+    a.status = "open"; a.member = "";
+    return { ok: true };
+  }
+  if (action === "vp_update_session") {
+    requireVP(p.pwd);
+    const s = DEMO.sessions.find(s => s.id === p.sessionId);
+    Object.assign(s, p.fields);
+    return { ok: true };
+  }
+  if (action === "vp_check") {
+    requireVP(p.pwd);
+    return { ok: true };
+  }
+  throw new Error("Unknown action " + action);
+  function findA(id) {
+    for (const s of DEMO.sessions) for (const a of s.assignments) if (a.id === id) return a;
+  }
+  function requireVP(pwd) { if (pwd !== DEMO.pwd) throw new Error("Wrong password"); }
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+}
+function daysUntil(iso) {
+  const d = new Date(iso + "T12:00:00");
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((d - now) / 86400000);
+}
+function statusBadge(status) {
+  if (status === "approved") return `<span class="badge bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="dot bg-emerald-500"></span>Confirmed</span>`;
+  if (status === "requested") return `<span class="badge bg-amber-50 text-amber-800 border border-amber-200"><span class="dot bg-amber-500"></span>Requested</span>`;
+  return `<span class="badge bg-slate-50 text-slate-600 border border-slate-200"><span class="dot bg-slate-400"></span>Open</span>`;
+}
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+}
+
+function renderSessions() {
+  const list = $("#sessionsList");
+  list.innerHTML = "";
+  if (!state.sessions.length) {
+    list.innerHTML = `<div class="text-center text-slate-500 py-16">No upcoming sessions found.</div>`;
+    return;
+  }
+  state.sessions.forEach((s, idx) => {
+    const open    = s.assignments.filter(a => a.status === "open").length;
+    const reqd    = s.assignments.filter(a => a.status === "requested").length;
+    const approved= s.assignments.filter(a => a.status === "approved").length;
+    const total   = s.assignments.length;
+    const dUntil  = daysUntil(s.date);
+    const dLabel  = dUntil === 0 ? "Today" : dUntil < 0 ? `${-dUntil} d ago` : `in ${dUntil} d`;
+
+    const el = document.createElement("details");
+    el.className = "rounded-xl bg-white border border-slate-200 shadow-card overflow-hidden";
+    if (idx === 0) el.open = true;
+    el.innerHTML = `
+      <summary class="flex items-center gap-4 p-4 sm:p-5 hover:bg-slate-50">
+        <span class="chev text-slate-400">▶</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <div class="font-display text-lg font-bold text-brand-700">${fmtDate(s.date)}</div>
+            <div class="text-xs text-slate-500">${dLabel}</div>
+          </div>
+          <div class="text-sm text-slate-600 mt-0.5 truncate">
+            ${s.theme ? `Theme: <span class="font-medium text-slate-800">${escapeHtml(s.theme)}</span>` : `<span class="italic text-slate-400">Theme not set yet</span>`}
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs">
+          <span class="badge bg-emerald-50 text-emerald-700 border border-emerald-200">${approved}/${total} confirmed</span>
+          ${reqd ? `<span class="badge bg-amber-50 text-amber-800 border border-amber-200">${reqd} pending</span>` : ""}
+          ${open ? `<span class="badge bg-slate-50 text-slate-600 border border-slate-200">${open} open</span>` : ""}
+        </div>
+      </summary>
+      <div class="border-t border-slate-100 p-4 sm:p-5 bg-slate-50/30">
+        ${s.word ? `<div class="text-xs mb-3 text-slate-600"><span class="font-semibold text-brand-700">Word of the day:</span> ${escapeHtml(s.word)}${s.word_def ? ` — ${escapeHtml(s.word_def)}` : ""}</div>` : ""}
+        <div class="grid sm:grid-cols-2 gap-3">
+          ${s.assignments.map(a => roleCard(s, a)).join("")}
+        </div>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function roleCard(s, a) {
+  const memberLabel = a.member ? `<div class="text-sm text-slate-700 font-medium truncate">${escapeHtml(a.member)}</div>` : "";
+  const action =
+    a.status === "open"
+      ? `<button data-act="request" data-id="${a.id}" class="text-xs font-semibold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 border border-brand-200 px-3 py-1.5 rounded-md">Request</button>`
+      : a.status === "requested"
+        ? `<button data-act="cancel" data-id="${a.id}" data-member="${escapeHtml(a.member)}" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline">Cancel my request</button>`
+        : `<span class="text-xs text-slate-500">Confirmed</span>`;
+  return `
+    <div class="rounded-lg bg-white border border-slate-200 p-3 flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-[11px] uppercase tracking-wider text-slate-500">${escapeHtml(a.role)}</div>
+        ${memberLabel}
+        <div class="mt-1.5">${statusBadge(a.status)}</div>
+      </div>
+      <div class="shrink-0">${action}</div>
+    </div>
+  `;
+}
+
+/* ---- My Roles ---- */
+function renderMine() {
+  const name = ($("#mineName").value || "").trim().toLowerCase();
+  const out = $("#mineList");
+  if (!name) {
+    out.innerHTML = `<p class="text-slate-500 text-sm py-6 text-center">Type your name above to see the sessions where you've requested or been assigned a role.</p>`;
+    return;
+  }
+  const items = [];
+  for (const s of state.sessions) {
+    for (const a of s.assignments) {
+      if ((a.member || "").toLowerCase() === name) items.push({ s, a });
+    }
+  }
+  if (!items.length) {
+    out.innerHTML = `<p class="text-slate-500 text-sm py-6 text-center">No roles found for that name yet.</p>`;
+    return;
+  }
+  out.innerHTML = items.map(({s,a}) => `
+    <div class="py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-sm font-semibold text-brand-700">${fmtDate(s.date)}</div>
+        <div class="text-sm text-slate-700 truncate">${escapeHtml(a.role)}</div>
+      </div>
+      ${statusBadge(a.status)}
+    </div>
+  `).join("");
+}
+
+/* ---- VP Dashboard ---- */
+function renderVP() {
+  // Pending
+  const pending = [];
+  for (const s of state.sessions) for (const a of s.assignments) if (a.status === "requested") pending.push({ s, a });
+  const $p = $("#vpPending");
+  $p.innerHTML = pending.length === 0
+    ? `<p class="text-slate-500 text-sm py-6 text-center">No pending requests right now.</p>`
+    : pending.map(({s,a}) => `
+        <div class="py-3 flex items-center justify-between gap-3 flex-wrap">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-brand-700">${fmtDate(s.date)}</div>
+            <div class="text-sm text-slate-700"><span class="font-medium">${escapeHtml(a.member)}</span> · ${escapeHtml(a.role)}</div>
+          </div>
+          <div class="flex gap-2">
+            <button data-vp="approve" data-id="${a.id}" class="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-md">Approve</button>
+            <button data-vp="reject" data-id="${a.id}" class="text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-md">Reject</button>
+          </div>
+        </div>
+      `).join("");
+
+  // Sessions editor
+  const $s = $("#vpSessions");
+  $s.innerHTML = state.sessions.map(s => `
+    <details class="rounded-lg border border-slate-200 bg-white">
+      <summary class="flex items-center gap-3 p-3">
+        <span class="chev text-slate-400">▶</span>
+        <div class="flex-1">
+          <div class="text-sm font-semibold text-brand-700">${fmtDate(s.date)}</div>
+          <div class="text-xs text-slate-500">${s.theme ? "Theme: " + escapeHtml(s.theme) : "No theme set"}</div>
+        </div>
+      </summary>
+      <div class="border-t border-slate-100 p-3 space-y-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500">Theme</span>
+            <input data-vp-field="theme" data-sid="${s.id}" value="${escapeHtml(s.theme)}" class="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+          </label>
+          <label class="block">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500">Word of the day</span>
+            <input data-vp-field="word" data-sid="${s.id}" value="${escapeHtml(s.word)}" class="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-[11px] uppercase tracking-wider text-slate-500">Word definition</span>
+            <input data-vp-field="word_def" data-sid="${s.id}" value="${escapeHtml(s.word_def)}" class="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+          </label>
+        </div>
+        <div class="space-y-1.5">
+          ${s.assignments.map(a => `
+            <div class="flex items-center gap-2 text-sm">
+              <div class="w-56 truncate text-slate-600">${escapeHtml(a.role)}</div>
+              <input data-vp-assign="${a.id}" value="${escapeHtml(a.member)}" placeholder="(open)" class="flex-1 rounded-md border border-slate-300 px-2 py-1 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+              <div class="w-28 text-right">${statusBadge(a.status)}</div>
+              <button data-vp-set="${a.id}" class="text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white px-2.5 py-1 rounded-md">Save</button>
+              ${a.status !== "open" ? `<button data-vp-clear="${a.id}" class="text-xs text-slate-500 hover:text-rose-600 underline">Clear</button>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </details>
+  `).join("");
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function toast(msg, kind = "ok") {
+  const el = document.createElement("div");
+  const bg = kind === "ok" ? "bg-emerald-600" : kind === "warn" ? "bg-amber-600" : "bg-rose-600";
+  el.className = `toast ${bg} text-white text-sm px-4 py-2.5 rounded-lg shadow-lg max-w-xs`;
+  el.textContent = msg;
+  $("#toasts").appendChild(el);
+  setTimeout(() => { el.style.opacity = 0; el.style.transform = "translateY(8px)"; }, 2400);
+  setTimeout(() => el.remove(), 2800);
+}
+function setConn(label, ok) {
+  $("#connStatus").innerHTML = `<span class="dot ${ok ? "bg-emerald-500" : "bg-rose-500"}"></span> ${label}`;
+}
+
+async function loadAll() {
+  try {
+    const r = await api("list");
+    state.sessions = r.sessions;
+    state.demo = !!r.demo;
+    setConn(state.demo ? "Demo mode (no backend)" : "Connected", true);
+    renderSessions();
+    renderMine();
+    if (state.isVP) renderVP();
+  } catch (e) {
+    setConn("Offline — " + e.message, false);
+    toast("Could not load sessions: " + e.message, "err");
+  }
+}
+
+function memberName() {
+  return ($("#memberName").value || "").trim();
+}
+
+document.addEventListener("click", async (ev) => {
+  const t = ev.target.closest("[data-act], [data-vp], [data-vp-set], [data-vp-clear]");
+  if (!t) return;
+  const id = t.dataset.id || t.dataset.vpSet || t.dataset.vpClear;
+
+  if (t.dataset.act === "request") {
+    const name = memberName();
+    if (!name) { toast("Please enter your name first.", "warn"); $("#memberName").focus(); return; }
+    try { await api("request", { assignmentId: id, member: name }); toast("Request submitted — pending VP approval."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+  if (t.dataset.act === "cancel") {
+    try { await api("cancel", { assignmentId: id }); toast("Request cancelled."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+  if (t.dataset.vp === "approve") {
+    try { await api("approve", { assignmentId: id, pwd: state.vpPwd }); toast("Approved."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+  if (t.dataset.vp === "reject") {
+    try { await api("reject", { assignmentId: id, pwd: state.vpPwd }); toast("Rejected and freed up."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+  if (t.dataset.vpSet) {
+    const input = document.querySelector(`[data-vp-assign="${id}"]`);
+    const name = (input.value || "").trim();
+    if (!name) { toast("Type a name first, or use Clear.", "warn"); return; }
+    try { await api("vp_assign", { assignmentId: id, member: name, pwd: state.vpPwd }); toast("Saved."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+  if (t.dataset.vpClear) {
+    try { await api("vp_unassign", { assignmentId: id, pwd: state.vpPwd }); toast("Cleared."); await loadAll(); }
+    catch (e) { toast(e.message, "err"); }
+  }
+});
+
+// VP field edits (debounced on blur)
+document.addEventListener("change", async (ev) => {
+  const t = ev.target.closest("[data-vp-field]");
+  if (!t) return;
+  const sid = t.dataset.sid;
+  const field = t.dataset.vpField;
+  const value = t.value;
+  try {
+    await api("vp_update_session", { sessionId: sid, fields: { [field]: value }, pwd: state.vpPwd });
+    toast("Session updated.");
+    const s = state.sessions.find(s => s.id === sid); if (s) s[field] = value;
+  } catch (e) { toast(e.message, "err"); }
+});
+
+/* ---- VP login ---- */
+$("#vpLoginBtn").addEventListener("click", async () => {
+  const pwd = $("#vpPwd").value;
+  try {
+    await api("vp_check", { pwd });
+    state.isVP = true; state.vpPwd = pwd;
+    $("#vpLogin").classList.add("hidden");
+    $("#vpPanel").classList.remove("hidden");
+    renderVP();
+    toast("Welcome, VP Education.");
+  } catch (e) {
+    $("#vpErr").classList.remove("hidden");
+  }
+});
+$("#vpSignOut").addEventListener("click", () => {
+  state.isVP = false; state.vpPwd = "";
+  $("#vpLogin").classList.remove("hidden");
+  $("#vpPanel").classList.add("hidden");
+  $("#vpPwd").value = "";
+  $("#vpErr").classList.add("hidden");
+});
+
+/* ---- Mine search ---- */
+$("#mineName").addEventListener("input", renderMine);
+
+/* ---- Tabs ---- */
+$$(".tab").forEach(btn => btn.addEventListener("click", () => {
+  $$(".tab").forEach(b => b.classList.remove("tab-active"));
+  btn.classList.add("tab-active");
+  $$(".tab-panel").forEach(p => p.classList.add("hidden"));
+  $("#tab-" + btn.dataset.tab).classList.remove("hidden");
+}));
+
+/* ---- Initial load ---- */
+loadAll();
+</script>
+</body>
+</html>
