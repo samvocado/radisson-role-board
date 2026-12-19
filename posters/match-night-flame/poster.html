@@ -5,6 +5,7 @@
 <title>Radisson Toastmasters; Arsenal versus United</title>
 <style>
   @font-face { font-family: "Josefin"; src: url("assets/Josefin.ttf"); font-weight: 100 700; }
+  @font-face { font-family: "Playfair"; src: url("assets/PlayfairItalic.ttf"); font-style: italic; font-weight: 400 900; }
   :root { --red: #d71f2b; --ink: #1b1a1a; --paper: #f2eee6; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #444; }
@@ -13,11 +14,12 @@
   .abs { position: absolute; }
   .art { inset: 0; }
   .text { left: 0; right: 0; text-align: center; }
-  .kicker { top: 58px; color: #fff; font-weight: 600; font-size: 21px; letter-spacing: 7px; }
-  .tomorrow { top: 96px; color: var(--ink); font-weight: 700; font-size: 21px; letter-spacing: 9px; }
-  .title { top: 168px; font-weight: 700; font-size: 158px; line-height: .86; letter-spacing: -1px; }
+  .kicker { top: 46px; color: #fff; font-weight: 700; font-size: 62px; letter-spacing: 3px; }
+  .invite { top: 118px; color: var(--ink); font-family: "Playfair"; font-style: italic; font-weight: 500; font-size: 44px; }
+  .tomorrow { top: 540px; color: #fff; font-weight: 700; font-size: 22px; letter-spacing: 9px; }
+  .title { top: 232px; font-weight: 700; font-size: 100px; line-height: .9; letter-spacing: 0; }
   .title .w { color: #fff; } .title .k { color: var(--ink); }
-  .when { top: 610px; color: var(--ink); font-weight: 700; font-size: 66px; line-height: .98; }
+  .when { top: 580px; color: var(--ink); font-weight: 700; font-size: 66px; line-height: .98; }
   .info { top: 770px; color: #fff; font-weight: 600; letter-spacing: 5px; line-height: 1.75; }
   .info .v { font-size: 26px; } .info .s { font-size: 19px; }
   .paper { inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
@@ -89,9 +91,10 @@
     <rect class="paper" width="1080" height="1350" filter="url(#paperf)" style="mix-blend-mode:multiply;opacity:.5"/>
   </svg>
 
-  <div class="abs text kicker">RADISSON TOASTMASTERS INVITE YOU</div>
+  <div class="abs text kicker">RADISSON TOASTMASTERS</div>
+  <div class="abs text invite">invite you to watch</div>
   <div class="abs text tomorrow">TOMORROW</div>
-  <div class="abs text title"><div class="w">ARSENAL</div><div class="k">VERSUS</div><div class="w">UNITED</div></div>
+  <div class="abs text title"><div class="w">ARSENAL</div><div class="k">VERSUS</div><div class="w">MAN UNITED</div></div>
   <div class="abs text when">SUN 20 DEC<br>6.00PM</div>
   <div class="abs text info">
     <div class="v">RADISSON BLU HOTEL BAR</div>
