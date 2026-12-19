@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radisson Toastmasters; Arsenal versus United</title>
+<style>
+  @font-face { font-family: "Josefin"; src: url("assets/Josefin.ttf"); font-weight: 100 700; }
+  :root { --red: #d71f2b; --ink: #1b1a1a; --paper: #f2eee6; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #444; }
+  .poster { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper);
+    font-family: "Josefin", sans-serif; }
+  .abs { position: absolute; }
+  .art { inset: 0; }
+  .text { left: 0; right: 0; text-align: center; }
+  .kicker { top: 58px; color: #fff; font-weight: 600; font-size: 21px; letter-spacing: 7px; }
+  .tomorrow { top: 96px; color: var(--ink); font-weight: 700; font-size: 21px; letter-spacing: 9px; }
+  .title { top: 168px; font-weight: 700; font-size: 158px; line-height: .86; letter-spacing: -1px; }
+  .title .w { color: #fff; } .title .k { color: var(--ink); }
+  .when { top: 610px; color: var(--ink); font-weight: 700; font-size: 66px; line-height: .98; }
+  .info { top: 770px; color: #fff; font-weight: 600; letter-spacing: 5px; line-height: 1.75; }
+  .info .v { font-size: 26px; } .info .s { font-size: 19px; }
+  .paper { inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+  .shade { inset: 0; pointer-events: none; background: radial-gradient(95% 80% at 50% 45%, transparent 60%, rgba(90,70,50,.16) 100%); }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <svg class="abs art" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+      <path id="flame" d="M18,-260 C-46,-214 58,-160 52,-78 C48,-18 24,26 -4,26 C-38,26 -58,-6 -52,-52 C-44,-112 34,-150 18,-260 Z"/>
+      <path id="lick" d="M0,-160 C30,-110 40,-60 30,-10 C24,22 -20,26 -26,-8 C-32,-50 -6,-90 0,-160 Z"/>
+      <!-- trident, points up, head at y≈-90, butt at y=620 -->
+      <g id="trident">
+        <path d="M0,-92 L-34,12 L-10,-4 L-10,620 L10,620 L10,-4 L34,12 Z"/>
+        <path d="M-84,28 Q-84,136 0,136 Q84,136 84,28 L64,28 Q64,114 0,114 Q-64,114 -64,28 Z"/>
+        <path d="M-74,-56 L-102,32 L-84,20 L-84,40 L-64,40 L-64,20 L-46,32 Z"/>
+        <path d="M74,-56 L102,32 L84,20 L84,40 L64,40 L64,20 L46,32 Z"/>
+      </g>
+      <!-- cannon, barrel points +x -->
+      <g id="cannon">
+        <circle cx="-96" cy="0" r="24"/>
+        <path d="M0,-62 L390,-42 L390,-56 L436,-56 L436,56 L390,56 L390,42 L0,62 Q-74,62 -76,0 Q-74,-62 0,-62 Z"/>
+        <g transform="translate(40 92)">
+          <circle r="118" fill="none" stroke="#1b1a1a" stroke-width="26"/>
+          <circle r="26"/>
+          <g stroke="#1b1a1a" stroke-width="15" stroke-linecap="round">
+            <line x1="0" y1="-110" x2="0" y2="110"/><line x1="-110" y1="0" x2="110" y2="0"/>
+            <line x1="-78" y1="-78" x2="78" y2="78"/><line x1="-78" y1="78" x2="78" y2="-78"/>
+          </g>
+        </g>
+      </g>
+      <filter id="paperf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="4" seed="3"/>
+        <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .44  0 0 0 -1.25 1.12"/></filter>
+    </defs>
+
+    <!-- red smoke -->
+    <path fill="#d71f2b" d="M0,0 H1080 V120 C1080,160 950,160 960,210 C970,260 1030,270 1010,310 C990,360 890,370 900,430
+      C910,480 975,490 960,545 C945,600 845,600 855,655 C865,710 925,720 905,775 C885,830 800,835 780,880
+      C760,915 720,930 690,905 C655,875 640,935 600,918 C560,900 560,860 520,882 C480,904 470,940 430,918
+      C390,896 395,862 355,885 C325,902 300,905 290,880 C255,840 165,825 180,775 C195,720 245,720 235,665
+      C225,610 105,610 100,555 C95,500 180,490 175,440 C170,385 45,380 50,325 C55,270 118,265 112,225 C106,180 0,180 0,140 Z"/>
+
+    <!-- paper-coloured licks cutting into the smoke edge -->
+    <g fill="#f2eee6">
+      <use href="#lick" transform="translate(268 905) rotate(-14) scale(1.1)"/>
+      <use href="#lick" transform="translate(800 900) rotate(18) scale(1.15)"/>
+    </g>
+
+    <!-- rising flames -->
+    <g fill="#d71f2b" stroke="#f2eee6" stroke-width="9" paint-order="stroke">
+      <use href="#flame" transform="translate(540 1185) scale(.95 1.1)"/>
+      <use href="#flame" transform="translate(448 1160) rotate(-14) scale(-.75 .95)"/>
+      <use href="#flame" transform="translate(636 1150) rotate(14) scale(.75 .95)"/>
+      <use href="#flame" transform="translate(365 1100) rotate(-26) scale(-.55 .74)"/>
+      <use href="#flame" transform="translate(725 1090) rotate(24) scale(.58 .74)"/>
+      <use href="#flame" transform="translate(292 1035) rotate(-34) scale(.4 .54)"/>
+      <use href="#flame" transform="translate(805 1025) rotate(32) scale(-.42 .54)"/>
+    </g>
+    <!-- weapons, outlined in paper colour so overlaps read clearly -->
+    <g fill="#1b1a1a" stroke="#f2eee6" stroke-width="8" paint-order="stroke" stroke-linejoin="round">
+      <use href="#cannon" transform="translate(200 1200) rotate(-52) scale(.86)"/>
+      <use href="#cannon" transform="translate(-10 1270) rotate(-22) scale(.7)"/>
+      <use href="#trident" transform="translate(677 1143) rotate(-48) scale(.55)"/>
+      <use href="#trident" transform="translate(904 1060) rotate(-22) scale(.72)"/>
+      <use href="#trident" transform="translate(766 1029) rotate(-34) scale(.92)"/>
+    </g>
+
+    <rect class="paper" width="1080" height="1350" filter="url(#paperf)" style="mix-blend-mode:multiply;opacity:.5"/>
+  </svg>
+
+  <div class="abs text kicker">RADISSON TOASTMASTERS INVITE YOU</div>
+  <div class="abs text tomorrow">TOMORROW</div>
+  <div class="abs text title"><div class="w">ARSENAL</div><div class="k">VERSUS</div><div class="w">UNITED</div></div>
+  <div class="abs text when">SUN 20 DEC<br>6.00PM</div>
+  <div class="abs text info">
+    <div class="v">RADISSON BLU HOTEL BAR</div>
+    <div class="s">KASANCHIS, ADDIS ABABA</div>
+    <div class="s">DRINKS · WATCH · HAVE FUN</div>
+  </div>
+  <div class="abs shade"></div>
+</div>
+</body>
+</html>
