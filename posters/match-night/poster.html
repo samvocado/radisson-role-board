@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radisson Toastmasters; Match Night</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("assets/Anton.ttf"); }
+  @font-face { font-family: "Oswald"; src: url("assets/Oswald.ttf"); font-weight: 200 700; }
+  :root { --red: #e0141e; --deep: #0a0a0c; --paper: #f4f1ec; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #222; }
+  .poster {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: radial-gradient(120% 70% at 50% 100%, #1c0a0c 0%, var(--deep) 60%);
+    color: var(--paper); font-family: "Oswald", sans-serif;
+  }
+  /* photo band */
+  .photos { position: absolute; top: 180px; left: 0; right: 0; height: 720px; }
+  .panel { position: absolute; inset: 0; overflow: hidden; }
+  .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(1) contrast(1.35) brightness(1.08); }
+  .panel::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: multiply; }
+  .left  { clip-path: polygon(0 0, 54% 0, 40% 100%, 0 100%); }
+  .left img { width: 60%; height: 125%; top: -190px; left: -2%; object-position: 50% 50%; filter: grayscale(1) contrast(1.5) brightness(1.35); }
+  .right { clip-path: polygon(56% 0, 100% 0, 100% 100%, 42% 100%); }
+  .right img { left: 36%; width: 64%; object-position: 48% 25%; filter: grayscale(1) contrast(1.4) brightness(1.3); }
+  .slash { position: absolute; inset: 0; background: var(--paper);
+    clip-path: polygon(54% 0, 56% 0, 42% 100%, 40% 100%); }
+  .halftone { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55;
+    background-image: radial-gradient(circle, rgba(0,0,0,.9) 1.1px, transparent 1.6px);
+    background-size: 5px 5px; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(10,10,12,0) 14%, rgba(10,10,12,0) 55%, var(--deep) 99%); }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none; }
+
+  /* top line */
+  .top { position: absolute; top: 50px; left: 0; right: 0; text-align: center; }
+  .top .club { font-family: "Anton"; font-size: 54px; letter-spacing: 6px; }
+  .top .invite { margin-top: 6px; font-weight: 500; font-size: 22px; letter-spacing: 10px; text-transform: uppercase; opacity: .9; }
+  .tag { position: absolute; top: 60px; right: 0; }
+
+  /* headline */
+  .headline { position: absolute; top: 540px; left: 0; right: 0; text-align: center;
+    font-family: "Anton"; text-transform: uppercase; line-height: .86; color: #fff;
+    text-shadow: 0 8px 40px rgba(0,0,0,.55); }
+  .headline .l1 { font-size: 132px; letter-spacing: 4px; }
+  .headline .l2 { font-size: 214px; letter-spacing: 2px; }
+
+  /* fixture */
+  .fixture { position: absolute; top: 900px; left: 90px; right: 90px; display: grid;
+    grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; }
+  .team { border: 3px solid var(--paper); height: 104px; display: grid; place-items: center;
+    font-family: "Anton"; font-size: 54px; letter-spacing: 3px; text-transform: uppercase; }
+  .vs { background: var(--red); color: #fff; font-family: "Anton"; font-size: 38px;
+    padding: 4px 18px 8px; margin: 0 -2px; position: relative; z-index: 1; }
+
+  .when { position: absolute; top: 1040px; left: 0; right: 0; text-align: center;
+    font-weight: 600; font-size: 40px; letter-spacing: 7px; text-transform: uppercase; }
+  .when .bar { display: inline-block; width: 3px; height: 34px; background: var(--paper);
+    margin: 0 22px; vertical-align: -3px; }
+  .fun { position: absolute; top: 1100px; left: 0; right: 0; text-align: center;
+    color: var(--red); font-weight: 600; font-size: 25px; letter-spacing: 6px; text-transform: uppercase; }
+
+  .rule { position: absolute; top: 1160px; left: 150px; right: 150px; height: 2px; background: var(--paper); opacity: .85; }
+
+  .venue { position: absolute; top: 1186px; left: 0; right: 0; text-align: center; }
+  .venue .name { font-family: "Anton"; font-size: 60px; letter-spacing: 2px; text-transform: uppercase; }
+  .venue .addr { margin-top: 4px; font-weight: 400; font-size: 26px; letter-spacing: 2px; opacity: .9; }
+
+  .tomorrow { position: absolute; top: 488px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+    background: var(--red); color: #fff; font-family: "Anton"; font-size: 34px; letter-spacing: 6px;
+    padding: 4px 22px 8px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="photos">
+    <div class="panel left"><img src="assets/scarf.jpg" alt=""></div>
+    <div class="panel right"><img src="assets/manutd.jpg" alt=""></div>
+    <div class="slash"></div>
+    <div class="halftone"></div>
+    <div class="fade"></div>
+  </div>
+
+  <div class="top">
+    <div class="club">RADISSON TOASTMASTERS</div>
+    <div class="invite">invite you to watch</div>
+  </div>
+
+  <div class="tomorrow">TOMORROW</div>
+
+  <div class="headline">
+    <div class="l1">The Big</div>
+    <div class="l2">Match</div>
+  </div>
+
+  <div class="fixture">
+    <div class="team">Arsenal</div>
+    <div class="vs">vs</div>
+    <div class="team">Man United</div>
+  </div>
+
+  <div class="when">Sunday 20 Dec<span class="bar"></span>From 6:00 PM</div>
+  <div class="fun">Drinks &nbsp;•&nbsp; Watch &nbsp;•&nbsp; Have fun</div>
+
+  <div class="rule"></div>
+
+  <div class="venue">
+    <div class="name">Radisson Blu Hotel Bar</div>
+    <div class="addr">Kasanchis, Addis Ababa</div>
+  </div>
+
+  <svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+</body>
+</html>
